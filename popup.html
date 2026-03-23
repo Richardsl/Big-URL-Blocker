@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big URL Blocker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <img src="icons/icon-32.png" alt="" class="header-icon" />
+      <span class="header-title">Big URL Blocker</span>
+    </div>
+    <div id="status-count" class="header-count" title="URLs currently in block list">
+      — URLs stored
+    </div>
+  </header>
+
+  <!-- Textarea -->
+  <section class="section">
+    <label for="url-textarea" class="label">
+      Paste URLs to block (one per line):
+    </label>
+    <textarea
+      id="url-textarea"
+      placeholder="example.com&#10;https://ads.example.com/banner.js&#10;tracker.net"
+      spellcheck="false"
+      autocomplete="off"
+    ></textarea>
+  </section>
+
+  <!-- Import mode -->
+  <section class="section section-row">
+    <span class="label">When saving / importing:</span>
+    <label class="radio-label">
+      <input type="radio" name="import-mode" id="mode-append" value="append" checked />
+      Append
+    </label>
+    <label class="radio-label">
+      <input type="radio" name="import-mode" id="mode-overwrite" value="overwrite" />
+      Overwrite
+    </label>
+  </section>
+
+  <!-- File import/export -->
+  <section class="section section-row">
+    <button id="btn-import" class="btn btn-secondary" title="Load URLs from a .txt file into the textarea">
+      Import from .txt
+    </button>
+    <button id="btn-export" class="btn btn-secondary" title="Download all stored URLs as a .txt file">
+      Export to .txt
+    </button>
+    <!-- Hidden file input — triggered programmatically by btn-import -->
+    <input type="file" id="file-input" accept=".txt,text/plain" style="display:none" />
+  </section>
+
+  <!-- Save + status -->
+  <section class="section section-save">
+    <button id="btn-save" class="btn btn-primary">Save</button>
+    <button id="btn-clear" class="btn btn-danger" title="Remove all stored URLs">Clear all</button>
+    <span id="status-message" class="status-message" aria-live="polite"></span>
+  </section>
+
+  <!-- Scripts: db.js must load before popup.js -->
+  <script src="db.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
